@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- PRINCIPAL -->
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_inicio"
+            android:icon="@drawable/ic_home"
+            android:title="Inicio"/>
+
+        <item
+            android:id="@+id/nav_destinos"
+            android:icon="@drawable/ic_explore"
+            android:title="Destinos"/>
+
+        <item
+            android:id="@+id/nav_mapa"
+            android:icon="@drawable/ic_map"
+            android:title="Mapa"/>
+
+        <item
+            android:id="@+id/nav_favoritos"
+            android:icon="@drawable/ic_favorite"
+            android:title="Favoritos"/>
+
+        <item
+            android:id="@+id/nav_profile"
+            android:icon="@drawable/ic_profile"
+            android:title="Mi Perfil"/>
+
+    </group>
+
+    <!-- OPCIONES -->
+    <item android:title="Cuenta">
+
+        <menu>
+
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@drawable/ic_logout"
+                android:title="Cerrar sesión"/>
+
+        </menu>
+
+    </item>
+
+</menu>

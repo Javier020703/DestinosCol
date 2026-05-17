@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- COLORES PRINCIPALES -->
+    <color name="green_dark">#0D3B2E</color>
+    <color name="green_medium">#1B5E46</color>
+    <color name="green_light">#58B883</color>
+    <color name="cielo">#219EBC</color>
+    <color name="dorado">#F4A261</color>
+    <color name="niebla">#F8FBF8</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- ACENTO -->
+    <color name="accent">#F4A261</color>
+
+    <!-- TEXTO -->
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_secondary">#D8F3DC</color>
+
+    <!-- TRANSPARENCIAS -->
+    <color name="white_transparent">#22FFFFFF</color>
+
+</resources>

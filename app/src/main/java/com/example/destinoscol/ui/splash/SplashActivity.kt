@@ -5,7 +5,8 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import androidx.appcompat.app.AppCompatActivity
 import com.example.destinoscol.R
-import com.example.destinoscol.ui.auth.welcome.WelcomeActivity
+import com.example.destinoscol.ui.welcome.WelcomeActivity
+
 
 class SplashActivity : AppCompatActivity() {
 

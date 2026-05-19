@@ -1,77 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/white">
-
-    <!-- HEADER -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:orientation="vertical"
-        android:background="@drawable/bg_splash_gradient"
-        android:padding="18dp">
-
-        <!-- TOP -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <!-- MENU -->
-            <ImageButton
-                android:id="@+id/btnMenu"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@android:color/transparent"
-                android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="@color/white"/>
-
-            <!-- LOGO + TITULO -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginStart="10dp">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:src="@drawable/ic_logo_destinos"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Destinos\nColombia"
-                    android:textColor="@color/white"
-                    android:textStyle="bold"
-                    android:textSize="15sp"
-                    android:lineSpacingExtra="-4dp"
-                    android:layout_marginStart="6dp"/>
-
-            </LinearLayout>
-
-            <!-- FOTO -->
-            <TextView
-                android:layout_width="34dp"
-                android:layout_height="34dp"
-                android:background="@drawable/bg_profile_circle"
-                android:gravity="center"
-                android:text="JM"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                android:textSize="11sp"/>
-
-        </LinearLayout>
-
-    </LinearLayout>
 
     <!-- CARD BIENVENIDA -->
     <LinearLayout
@@ -94,7 +27,7 @@
             android:id="@+id/tvNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Juan Martínez"
+            android:text="Cargando..."
             android:textColor="@color/white"
             android:textStyle="bold"
             android:textSize="22sp"
@@ -111,15 +44,14 @@
             android:layout_marginTop="10dp">
 
             <TextView
+                android:id="@+id/tvRol"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📍 Coordinador"
+                android:text="📍 Cargando..."
                 android:textColor="@color/white"
                 android:textStyle="bold"
                 android:textSize="11sp"/>
-
         </LinearLayout>
-
     </LinearLayout>
 
     <!-- CONTENIDO -->
@@ -129,7 +61,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- TITULO -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -137,14 +68,12 @@
             android:text="Destinos Destacados"
             android:textColor="@color/green_dark"
             android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"/>
 
-        <!-- RECYCLER -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerDestinos"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"/>
 
     </LinearLayout>
-
 </LinearLayout>

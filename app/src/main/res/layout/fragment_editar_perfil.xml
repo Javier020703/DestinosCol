@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -23,8 +22,11 @@
 
             <!-- FOTO -->
             <FrameLayout
+                android:id="@+id/framefoto"
                 android:layout_width="120dp"
-                android:layout_height="120dp">
+                android:layout_height="120dp"
+                android:clickable="true"
+                android:focusable="true">
 
                 <!-- CIRCULO -->
                 <androidx.cardview.widget.CardView
@@ -38,10 +40,8 @@
                         android:id="@+id/imgEditProfile"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:padding="30dp"
                         android:src="@drawable/ic_profile"
-                        android:scaleType="centerInside"
-                        app:tint="@color/white"/>
+                        android:scaleType="centerCrop"/>
 
                 </androidx.cardview.widget.CardView>
 
@@ -51,7 +51,7 @@
                     android:layout_height="40dp"
                     android:layout_gravity="bottom|end"
                     app:cardCornerRadius="20dp"
-                    app:cardElevation="0dp"
+                    app:cardElevation="4dp"
                     app:cardBackgroundColor="@color/dorado">
 
                     <ImageView
@@ -101,7 +101,6 @@
                     android:id="@+id/etNames"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Juan"
                     android:textColor="@color/green_dark"/>
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -124,7 +123,6 @@
                     android:id="@+id/etLastNames"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Martínez"
                     android:textColor="@color/green_dark"/>
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -148,12 +146,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
-                    android:text="juan@email.com"
                     android:textColor="@color/green_dark"/>
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- BOTON -->
+            <!-- BOTON GUARDAR -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveChanges"
                 android:layout_width="match_parent"

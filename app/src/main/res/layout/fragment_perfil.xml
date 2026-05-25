@@ -43,7 +43,6 @@
                 android:id="@+id/txtUserName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Juan Martínez"
                 android:textColor="@color/white"
                 android:textStyle="bold"
                 android:textSize="24sp"
@@ -54,7 +53,6 @@
                 android:id="@+id/txtUserEmail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="juan@email.com"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:layout_marginTop="4dp"/>
@@ -70,9 +68,9 @@
                 android:layout_marginTop="14dp">
 
                 <TextView
+                    android:id="@+id/txtRol"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🌍 Coordinador"
                     android:textColor="@color/white"
                     android:textStyle="bold"
                     android:textSize="12sp"/>
@@ -117,78 +115,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-
-                    <!-- FAVORITOS -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="18dp">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:src="@drawable/ic_favorite"
-                            app:tint="@color/green_medium"/>
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Mis Favoritos"
-                            android:textColor="@color/green_dark"
-                            android:textSize="15sp"
-                            android:layout_marginStart="16dp"/>
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@android:drawable/ic_media_next"
-                            app:tint="#A0AAA5"/>
-
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="#E8ECEA"/>
-
-                    <!-- CONFIGURACION -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="60dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="18dp">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:src="@android:drawable/ic_menu_manage"
-                            app:tint="@color/green_medium"/>
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Configuración"
-                            android:textColor="@color/green_dark"
-                            android:textSize="15sp"
-                            android:layout_marginStart="16dp"/>
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@android:drawable/ic_media_next"
-                            app:tint="#A0AAA5"/>
-
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="#E8ECEA"/>
 
                     <!-- CERRAR SESION -->
                     <LinearLayout

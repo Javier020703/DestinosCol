@@ -4,23 +4,24 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardCornerRadius="18dp"
-    app:cardElevation="2dp"
+    android:layout_marginBottom="14dp"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="3dp"
     app:cardBackgroundColor="@color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <!-- NOMBRE -->
         <TextView
             android:id="@+id/txtNombreUsuario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="17sp"
+            android:text="Juan Pérez"
+            android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/green_dark"/>
 
@@ -29,64 +30,36 @@
             android:id="@+id/txtCorreoUsuario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="correo@email.com"
             android:textSize="13sp"
-            android:textColor="#7A8A82"
-            android:layout_marginTop="2dp"/>
+            android:textColor="#7A8A82"/>
 
-        <!-- ROL ACTUAL -->
+        <!-- ROL -->
         <TextView
             android:id="@+id/txtRolUsuario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="13sp"
+            android:layout_marginTop="8dp"
+            android:text="Rol: viajero"
             android:textStyle="bold"
-            android:textColor="@color/green_medium"
-            android:layout_marginTop="6dp"/>
+            android:textSize="13sp"
+            android:textColor="@color/green_medium"/>
 
-        <!-- BOTONES ROL -->
-        <LinearLayout
+        <!-- BOTON -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEditarUsuario"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="12dp">
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:text="✏️ Editar usuario"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/green_dark"
+            app:cornerRadius="14dp"/>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnHacerCoordinador"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
-                android:text="Coordinador"
-                android:textAllCaps="false"
-                android:textSize="11sp"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/green_dark"
-                app:cornerRadius="10dp"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnHacerGuia"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="6dp"
-                android:text="Guía"
-                android:textAllCaps="false"
-                android:textSize="11sp"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/green_medium"
-                app:cornerRadius="10dp"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnHacerViajero"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
-                android:text="Viajero"
-                android:textAllCaps="false"
-                android:textSize="11sp"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/cielo"
-                app:cornerRadius="10dp"/>
-
-        </LinearLayout>
     </LinearLayout>
+
 </androidx.cardview.widget.CardView>

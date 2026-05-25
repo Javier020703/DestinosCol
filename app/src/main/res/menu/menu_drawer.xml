@@ -23,12 +23,6 @@
             android:icon="@drawable/ic_map"
             android:title="Mapa"/>
 
-        <!-- FAVORITOS -->
-        <item
-            android:id="@+id/nav_favoritos"
-            android:icon="@drawable/ic_favorite"
-            android:title="Favoritos"/>
-
         <!-- PERFIL -->
         <item
             android:id="@+id/nav_profile"

@@ -49,31 +49,38 @@ class PerfilFragment : Fragment() {
             try {
                 val userId = SupabaseManager.client.auth
                     .currentUserOrNull()?.id ?: return@launch
+
                 val usuario = repo.obtenerUsuario(userId)
 
                 binding.txtUserName.text =
                     "${usuario.nombres} ${usuario.apellidos}"
+
                 binding.txtUserEmail.text = usuario.correo
 
                 val rolEmoji = when (usuario.rol) {
-                    "coordinador" -> "🌍 Coordinador"
-                    "guia" -> "🧭 Guía"
-                    else -> "✈️ Viajero"
+                    "coordinador" -> "Coordinador"
+                    "guia" -> "Guía"
+                    else -> "Viajero"
                 }
-                // Busca el TextView del rol en tu layout y asígnale esto:
-                // binding.txtRol.text = rolEmoji
+
+                binding.txtRol.text = rolEmoji
 
                 if (!usuario.foto_url.isNullOrEmpty()) {
                     binding.imgProfile.load(usuario.foto_url) {
                         crossfade(true)
                         transformations(CircleCropTransformation())
-                        // Sin caché
+
+                        // evitar caché
                         memoryCacheKey(System.currentTimeMillis().toString())
                     }
                 }
+
             } catch (e: Exception) {
-                Toast.makeText(requireContext(),
-                    e.message, Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    requireContext(),
+                    e.message,
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }

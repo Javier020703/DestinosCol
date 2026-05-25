@@ -26,6 +26,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
 import kotlinx.coroutines.launch
 import kotlin.math.*
+import android.util.Log
 
 class MapaFragment : Fragment(), OnMapReadyCallback {
 
@@ -82,7 +83,13 @@ class MapaFragment : Fragment(), OnMapReadyCallback {
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
+
+        Log.d("MAPA", "MAPA LISTO")
+
         mapa = googleMap
+
+        mapa.mapType = GoogleMap.MAP_TYPE_NORMAL
+
         iniciarMapa()
     }
 
@@ -128,6 +135,10 @@ class MapaFragment : Fragment(), OnMapReadyCallback {
     }
 
     private fun mostrarMapaConUbicacion(lat: Double, lon: Double) {
+
+        Log.d("MAPA", "LAT: $lat")
+        Log.d("MAPA", "LON: $lon")
+
         val miUbicacion = LatLng(lat, lon)
 
         mapa.addMarker(

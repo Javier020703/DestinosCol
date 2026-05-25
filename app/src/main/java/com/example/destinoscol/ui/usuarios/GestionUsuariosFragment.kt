@@ -18,66 +18,72 @@ class GestionUsuariosFragment : Fragment() {
 
     private var _binding: FragmentGestionUsuariosBinding? = null
     private val binding get() = _binding!!
+
     private lateinit var adapter: UsuarioAdapter
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+
         _binding = FragmentGestionUsuariosBinding.inflate(
-            inflater, container, false
+            inflater,
+            container,
+            false
         )
+
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?
+    ) {
+
         super.onViewCreated(view, savedInstanceState)
+
         configurarRecycler()
         cargarUsuarios()
     }
 
     private fun configurarRecycler() {
-        adapter = UsuarioAdapter(emptyList()) { usuario, nuevoRol ->
-            cambiarRol(usuario, nuevoRol)
+
+        adapter = UsuarioAdapter(emptyList()) { usuario ->
+
+            val dialog = EditarUsuarioDialogFragment(
+                usuario
+            ) {
+                cargarUsuarios()
+            }
+
+            dialog.show(
+                parentFragmentManager,
+                "editar_usuario"
+            )
         }
+
         binding.recyclerUsuarios.layoutManager =
             LinearLayoutManager(requireContext())
+
         binding.recyclerUsuarios.adapter = adapter
     }
 
     private fun cargarUsuarios() {
+
         lifecycleScope.launch {
+
             try {
+
                 val usuarios = SupabaseManager.client
                     .from("usuarios")
                     .select()
                     .decodeList<Usuario>()
-                adapter.actualizarLista(usuarios)
-            } catch (e: Exception) {
-                Toast.makeText(
-                    requireContext(),
-                    e.message,
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        }
-    }
 
-    private fun cambiarRol(usuario: Usuario, nuevoRol: String) {
-        lifecycleScope.launch {
-            try {
-                SupabaseManager.client
-                    .from("usuarios")
-                    .update(mapOf("rol" to nuevoRol)) {
-                        filter { eq("id", usuario.id!!) }
-                    }
-                Toast.makeText(
-                    requireContext(),
-                    "Rol actualizado a $nuevoRol",
-                    Toast.LENGTH_SHORT
-                ).show()
-                cargarUsuarios()
+                adapter.actualizarLista(usuarios)
+
             } catch (e: Exception) {
+
                 Toast.makeText(
                     requireContext(),
                     e.message,

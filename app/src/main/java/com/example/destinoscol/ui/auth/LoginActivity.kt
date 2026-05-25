@@ -26,6 +26,7 @@ import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.providers.builtin.IDToken
 import io.github.jan.supabase.postgrest.from
 import kotlinx.coroutines.launch
+import android.util.Log
 
 class LoginActivity : AppCompatActivity() {
 
@@ -166,15 +167,21 @@ class LoginActivity : AppCompatActivity() {
                 finish()
 
             } catch (e: GetCredentialException) {
+
+                e.printStackTrace()
+
                 Toast.makeText(
                     this@LoginActivity,
-                    "Google Sign-In cancelado o no disponible",
-                    Toast.LENGTH_SHORT
+                    "ERROR GOOGLE: ${e.message}",
+                    Toast.LENGTH_LONG
                 ).show()
             } catch (e: Exception) {
+
+                e.printStackTrace()
+
                 Toast.makeText(
                     this@LoginActivity,
-                    e.message,
+                    "ERROR GENERAL: ${e.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
